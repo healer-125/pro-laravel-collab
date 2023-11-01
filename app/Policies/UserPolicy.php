@@ -19,7 +19,7 @@ class UserPolicy
      */
     public function create(User $user): bool
     {
-        return $user->hasPermissionTo('create users');
+        return $user->hasPermissionTo('create user');
     }
 
     /**
@@ -35,7 +35,7 @@ class UserPolicy
      */
     public function delete(User $user, User $model): bool
     {
-        return $user->hasPermissionTo('archive users');
+        return $user->hasPermissionTo('archive user');
     }
 
     /**
@@ -43,6 +43,6 @@ class UserPolicy
      */
     public function restore(User $user, User $model): bool
     {
-        return $user->hasPermissionTo('restore users');
+        return $user->hasPermissionTo('restore user');
     }
 }
