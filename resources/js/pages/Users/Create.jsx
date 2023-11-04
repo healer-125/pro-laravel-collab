@@ -23,7 +23,7 @@ import {
 } from "@mantine/core";
 
 const UserCreate = () => {
-  const { getSelectValues } = useRoles();
+  const { getDropdownValues } = useRoles();
 
   const [form, submit, updateValue] = useForm("post", route("users.store"), {
     avatar: null,
@@ -118,7 +118,7 @@ const UserCreate = () => {
             mt="md"
             value={form.data.roles}
             onChange={(values) => updateValue("roles", values)}
-            data={getSelectValues()}
+            data={getDropdownValues({ except: ["client"] })}
             error={form.errors.roles}
           />
 
