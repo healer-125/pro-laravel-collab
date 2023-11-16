@@ -20,7 +20,7 @@ import {
 import { DateInput } from "@mantine/dates";
 import { useEffect } from "react";
 import LabelsDropdown from "./LabelsDropdown";
-import classes from "./css/CreateTaskDrawer.module.css";
+import classes from "./css/TaskDrawer.module.css";
 
 export function CreateTaskDrawer() {
   const { create, closeCreateTask } = useTaskDrawerStore();
@@ -31,7 +31,7 @@ export function CreateTaskDrawer() {
     auth: { user },
   } = usePage().props;
 
-  const [form, submit, updateValue] = useForm("post", route("users.store"), {
+  const initial = {
     group_id: create.group_id ? create.group_id.toString() : "",
     assigned_to_user_id: "",
     name: "",
@@ -43,42 +43,43 @@ export function CreateTaskDrawer() {
     subscribers: [user.id.toString()],
     labels: [],
     attachments: [],
-  });
+  };
+
+  const [form, submit, updateValue] = useForm(
+    "post",
+    route("projects.tasks.store", [route().params.project]),
+    {
+      ...initial,
+    },
+  );
 
   useEffect(() => {
-    console.log(form.data);
-  }, [form.data]);
-
-  useEffect(() => {
-    updateValue({
-      group_id: create.group_id ? create.group_id.toString() : "",
-      assigned_to_user_id: "",
-      name: "",
-      description: "",
-      estimation: "",
-      due_on: "",
-      hidden_from_clients: false,
-      billable: true,
-      subscribers: [user.id.toString()],
-      labels: [],
-      attachments: [],
-    });
+    updateValue({ ...initial });
   }, [create.opened]);
 
-  const openCancelModal = () =>
-    openConfirmModal({
-      type: "danger",
-      title: "Discard changes?",
-      content: `All unsaved changes will be lost.`,
-      confirmLabel: "Discard",
-      confirmProps: { color: "red" },
-      action: () => closeCreateTask(),
-    });
+  const closeDrawer = (force = false) => {
+    if (
+      force ||
+      (JSON.stringify(form.data) === JSON.stringify(initial) &&
+        !form.processing)
+    ) {
+      closeCreateTask();
+    } else {
+      openConfirmModal({
+        type: "danger",
+        title: "Discard changes?",
+        content: `All unsaved changes will be lost.`,
+        confirmLabel: "Discard",
+        confirmProps: { color: "red" },
+        action: () => closeCreateTask(),
+      });
+    }
+  };
 
   return (
     <Drawer
       opened={create.opened}
-      onClose={closeCreateTask}
+      onClose={closeDrawer}
       title={
         <Text fz={rem(28)} fw={600} ml={25} my="sm" c="blue">
           Add new task
@@ -93,7 +94,12 @@ export function CreateTaskDrawer() {
         timingFunction: "ease",
       }}
     >
-      <form onSubmit={submit} className={classes.inner}>
+      <form
+        onSubmit={(event) =>
+          submit(event, { onSuccess: () => closeDrawer(true) })
+        }
+        className={classes.inner}
+      >
         <div className={classes.content}>
           <TextInput
             label="Name"
@@ -121,7 +127,6 @@ export function CreateTaskDrawer() {
             label="Subscribers"
             placeholder="Select subscribers"
             searchable
-            required
             mt="md"
             value={form.data.subscribers}
             onChange={(values) => updateValue("subscribers", values)}
@@ -136,8 +141,8 @@ export function CreateTaskDrawer() {
             <Button
               variant="transparent"
               w={100}
-              loading={form.processing}
-              onClick={openCancelModal}
+              disabled={form.processing}
+              onClick={closeDrawer}
             >
               Cancel
             </Button>
@@ -204,12 +209,22 @@ export function CreateTaskDrawer() {
             allowNegative={false}
             step={0.5}
             suffix=" hours"
+            onChange={(value) => updateValue("estimation", value)}
+          />
+
+          <Checkbox
+            label="Billable"
+            mt="xl"
+            checked={form.data.billable}
+            onChange={(event) =>
+              updateValue("billable", event.currentTarget.checked)
+            }
           />
 
           {!hasRoles(user, ["client"]) && (
             <Checkbox
               label="Hidden from clients"
-              mt="xl"
+              mt="md"
               checked={form.data.hidden_from_clients}
               onChange={(event) =>
                 updateValue("hidden_from_clients", event.currentTarget.checked)
