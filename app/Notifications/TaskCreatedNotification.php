@@ -89,7 +89,7 @@ class TaskCreatedNotification extends Notification implements ShouldQueue
             'payload' => [
                 'id' => $this->task->id,
                 'name' => $this->task->name,
-                'createdBy' => $this->task->createdByUser->name,
+                'created_by' => $this->task->createdByUser->name,
             ],
         ];
     }

@@ -44,7 +44,8 @@ export default function TaskGroupActions({ group, ...props }) {
   return (
     <Group gap={0} justify="flex-end" {...props}>
       {((can("archive task group") && !route().params.archived) ||
-        (can("restore task group") && route().params.archived)) && (
+        (can("restore task group") && route().params.archived) ||
+        (can("edit task group") && !route().params.archived)) && (
         <Menu
           withArrow
           position="bottom-end"
