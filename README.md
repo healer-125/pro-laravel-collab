@@ -1,124 +1,293 @@
-<p align="center"><img src="/resources/docs/banner.jpg"></p>
+<p align="center"><img src="resources/docs/banner.jpg" alt="LaraCollab" /></p>
 
-LaraCollab, developed with Laravel and React, serves as a project management tool. The primary idea behind this initiative is to provide developers or development companies with a free platform to efficiently manage clients, projects, log time, and generate invoices. You may wonder, 'Why another tool when there are already feature-rich options available for free?' Yes, that's a valid point. However, my aim is to offer a project management tool specifically tailored for Laravel developers, giving them option to integrate and customize features according to their unique workflows.
+# LaraCollab
+
+**LaraCollab** is a full-stack project management application built with **Laravel** and **React**. It gives developers and agencies a free, self-hosted platform to manage clients, projects, time logging, and invoicing—designed with Laravel workflows in mind so you can extend and integrate it into your own toolchain.
+
+---
+
+## Table of Contents
+
+- [Features](#features)
+- [Screenshots](#screenshots)
+- [Technology & Skills](#technology--skills)
+- [Requirements](#requirements)
+- [Setup](#setup)
+- [Admin User](#admin-user)
+- [Web Sockets](#web-sockets)
+- [Social Login (Google)](#social-login-google)
+- [Roadmap](#roadmap)
+
+---
 
 ## Features
 
-- User roles (e.g., client, manager, developer, designer) with customizable permissions.
-- Management of client companies.
-- Manage client users that have access to company tasks.
-- Project management with user access control.
-- Task groups within projects (e.g., Todo, In progress, QA, Done, Deployed).
-- Task can have a assignee, due date, custom labels, time estimation (add manually or use timer), attachments, subscribers, and comments.
-- Task filters for efficient organization.
-- Real-time notifications and task updates via web sockets.
-- Mention functionality in task descriptions and comments.
-- Personalized "My Tasks" page for each user.
-- Activity page for projects or selected ones.
-- Invoice generation from billable tasks with logged time.
-- Print or download invoices directly from the platform.
-- Dashboard offering project progress, overdue tasks, recently assigned tasks, and recent comments.
-- Additional reports for daily logged time per user and total logged time.
-- Dark mode support for user preference.
+- **User roles** (e.g. client, manager, developer, designer) with configurable permissions
+- **Client companies** and client users with access to company tasks
+- **Projects** with access control and **task groups** (e.g. Todo, In progress, QA, Done, Deployed)
+- **Tasks** with assignee, due date, custom labels, time estimation (manual or timer), attachments, subscribers, and comments
+- **Task filters** for quick organization
+- **Real-time updates** via WebSockets (notifications and task changes)
+- **Mentions** in task descriptions and comments
+- **My Tasks** view per user
+- **Activity** feed for projects
+- **Invoicing** from billable tasks and logged time; print or download from the app
+- **Dashboard** with project progress, overdue tasks, recently assigned tasks, and recent comments
+- **Reports**: daily logged time per user and total logged time
+- **Dark mode** support
+
+---
 
 ## Screenshots
 
 <p align="center">
-<img src="/resources/docs/screenshots/Dashboard - light.jpeg" width="45%">
-<img src="/resources/docs/screenshots/Dashboard - dark.jpeg" width="45%">
+<img src="resources/docs/screenshots/Dashboard - light.jpeg" width="45%" alt="Dashboard light" />
+<img src="resources/docs/screenshots/Dashboard - dark.jpeg" width="45%" alt="Dashboard dark" />
 </p>
 <p align="center">
-<img src="/resources/docs/screenshots/Projects - light.jpeg" width="45%">
-<img src="/resources/docs/screenshots/Projects - dark.jpeg" width="45%">
+<img src="resources/docs/screenshots/Projects - light.jpeg" width="45%" alt="Projects light" />
+<img src="resources/docs/screenshots/Projects - dark.jpeg" width="45%" alt="Projects dark" />
 </p>
 <p align="center">
-<img src="/resources/docs/screenshots/Project tasks - light.jpeg" width="45%">
-<img src="/resources/docs/screenshots/Project tasks - dark.jpeg" width="45%">
+<img src="resources/docs/screenshots/Project tasks - light.jpeg" width="45%" alt="Project tasks light" />
+<img src="resources/docs/screenshots/Project tasks - dark.jpeg" width="45%" alt="Project tasks dark" />
 </p>
 <p align="center">
-<img src="/resources/docs/screenshots/Task - light.jpeg" width="45%">
-<img src="/resources/docs/screenshots/Task - dark.jpeg" width="45%">
+<img src="resources/docs/screenshots/Task - light.jpeg" width="45%" alt="Task light" />
+<img src="resources/docs/screenshots/Task - dark.jpeg" width="45%" alt="Task dark" />
 </p>
 <p align="center">
-<img src="/resources/docs/screenshots/My tasks - light.jpeg" width="45%">
-<img src="/resources/docs/screenshots/My tasks - dark.jpeg" width="45%">
+<img src="resources/docs/screenshots/My tasks - light.jpeg" width="45%" alt="My tasks light" />
+<img src="resources/docs/screenshots/My tasks - dark.jpeg" width="45%" alt="My tasks dark" />
 </p>
 <p align="center">
-<img src="/resources/docs/screenshots/Activity - light.jpeg" width="45%">
-<img src="/resources/docs/screenshots/Activity - dark.jpeg" width="45%">
+<img src="resources/docs/screenshots/Activity - light.jpeg" width="45%" alt="Activity light" />
+<img src="resources/docs/screenshots/Activity - dark.jpeg" width="45%" alt="Activity dark" />
 </p>
 <p align="center">
-<img src="/resources/docs/screenshots/Invoice - light.jpeg" width="45%">
-<img src="/resources/docs/screenshots/Invoice - dark.jpeg" width="45%">
+<img src="resources/docs/screenshots/Invoice - light.jpeg" width="45%" alt="Invoice light" />
+<img src="resources/docs/screenshots/Invoice - dark.jpeg" width="45%" alt="Invoice dark" />
 </p>
 
-## Tech stack
+---
 
-[Laravel](https://laravel.com) for backend, [React](https://react.dev) for frontend and [Inertia](https://inertiajs.com) for "glueing" them together. For the frontend React UI components, the awesome [Mantine](https://mantine.dev) library was used.
+## Technology & Skills
+
+This section summarizes the stack used in LaraCollab and related technologies you may use when extending or deploying it.
+
+### Backend (PHP / Laravel)
+
+| Used in project | Related skills & ecosystem |
+|-----------------|----------------------------|
+| **Laravel 11** (PHP 8.2+) | MVC, routing, middleware, service container, service providers |
+| **Laravel Sanctum** | API tokens, SPA authentication |
+| **Laravel Socialite** | OAuth (e.g. Google); extendable to GitHub, etc. |
+| **Eloquent ORM** | Models, relationships, scopes, accessors/mutators |
+| **Migrations & seeders** | Schema versioning, factories, dev/production data |
+| **Form Requests** | Validation, authorization |
+| **Policies** | Authorization per model/action |
+| **API Resources** | JSON transformation for API/Inertia responses |
+| **Events, Listeners, Observers** | Decoupled logic, model lifecycle hooks |
+| **Queues & jobs** | Async emails, notifications; `QUEUE_CONNECTION=database` |
+| **Task scheduling** | Cron-driven commands (e.g. prune notifications/activities) |
+| **Broadcasting** | Real-time events (Pusher or alternatives) |
+| **Laravel Pint** | PHP code style (formatting) |
+| **Pest** | PHP testing (unit/feature) |
+| **Composer** | Dependency management, autoloading, scripts |
+| **Laravel Sail** | Docker-based local dev (optional) |
+
+**Notable packages in use:**
+
+- **Spatie Laravel Permission** — roles and permissions
+- **Spatie Eloquent Sortable** — ordered models (e.g. task groups)
+- **Laravel Auditing (owen-it)** — audit trail for models
+- **Laravel Archivable (joelbutcher)** — soft-archive for tasks/groups
+- **Lacodix Laravel Model Filter** — reusable query filters
+- **Laravel Invoices (laraveldaily)** — invoice generation
+- **Overtrue Laravel Favorite** — favoriting (e.g. projects)
+- **Intervention Image** — image handling (e.g. uploads)
+- **Pusher PHP Server** — server-side broadcasting
+- **Tightenco Ziggy** — Laravel routes in JavaScript
+- **Inertia Laravel** — bridge to React without building a separate API
+
+### Frontend (React / JavaScript)
+
+| Used in project | Related skills & ecosystem |
+|-----------------|----------------------------|
+| **React 18** | Components, hooks, context, composition |
+| **Inertia.js** | SPA feel with server-driven pages; shared data, flash messages |
+| **Vite 5** | Build tool, HMR, Laravel Vite plugin |
+| **JSX** | Component syntax, conditional rendering, lists |
+| **Mantine 7** | UI primitives, theme, modals, notifications, dates, dropzone |
+| **TipTap** (via Mantine) | Rich text, mentions, links, highlight, placeholder |
+| **Zustand** | Client-side state (tasks, filters, drawer, notifications) |
+| **Axios** | HTTP client for API-style calls |
+| **Laravel Echo + Pusher JS** | WebSocket client for real-time events |
+| **React DnD (@hello-pangea/dnd)** | Drag-and-drop (e.g. Kanban) |
+| **Day.js** | Date formatting and manipulation |
+| **NProgress** | Progress bar for navigation |
+| **Print.js** | Print/download (e.g. invoices) |
+| **ESLint, Prettier** | Linting and formatting |
+| **CSS Modules** | Scoped styles (e.g. `*.module.css`) |
+| **PostCSS** | Autoprefixer, Mantine preset, simple vars |
+
+**Wider frontend skills** (useful when extending or rewriting):
+
+- TypeScript, React Query / TanStack Query
+- State management (Redux, Jotai, or more Zustand)
+- Testing (Vitest, React Testing Library, Playwright/Cypress)
+- Responsive design, accessibility (a11y)
+- PWA, service workers
+- GraphQL (e.g. with Laravel if you add an API)
+
+### Third-Party & Integrations
+
+| Service / area | In project | Alternatives / notes |
+|----------------|------------|------------------------|
+| **Pusher** | Real-time (broadcasting) | Ably, Soketi, Laravel Reverb, Redis + Socket.io |
+| **Google OAuth** | Social login | GitHub, Microsoft, custom OAuth2 |
+| **SMTP / Mail** | Notifications, credentials | Mailgun, Postmark, SES, Mailpit (dev) |
+| **Storage** | Local disk; optional S3 | S3, MinIO, other S3-compatible |
+| **Database** | MySQL (default) | PostgreSQL, SQLite (dev) |
+| **Cache** | File (default) | Redis, Memcached |
+| **Queue** | Database (optional) | Redis, SQS, Beanstalkd |
+| **Invoicing** | Laravel Invoices (PDF) | Custom templates, external invoicing APIs |
+
+### DevOps & Environment
+
+- **Environment config**: `.env` for app key, DB, mail, queue, cache, Pusher, Google OAuth, AWS (optional).
+- **Processes**: PHP-FPM/web server, queue worker (e.g. Supervisor), cron for `schedule:run`.
+- **Containers**: Laravel Sail (Docker) for local development.
+
+---
+
+## Requirements
+
+- **PHP** 8.2+
+- **Composer** 2.x
+- **Node.js** 18+ and **npm** (or pnpm/yarn)
+- **MySQL** 8 (or MariaDB / PostgreSQL with minor config changes)
+- For real-time: **Pusher** account or self-hosted broadcaster (e.g. Soketi, Laravel Reverb)
+
+---
 
 ## Setup
 
 ### Project
 
-1. Clone the repository using `git clone https://github.com/vstruhar/lara-collab.git`
-2. Cd into the project
-3. Install npm dependencies with `npm install`
-4. Copy the `.env` file with `cp .env.example .env`
-5. Generate an app encryption key with `php artisan key:generate`
-6. Create an empty database for the application
-7. In the `.env` file, add database credentials to allow Laravel to connect to the database (variables prefixed with `DB_`)
-8. Migrate the database with `php artisan migrate --seed`
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/healer-125/pro-laravel-collab.git
+   cd pro-laravel-collab
+   ```
+2. Install frontend dependencies:
+   ```bash
+   npm install
+   ```
+3. Copy environment file and generate key:
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+4. Create an empty database and set `DB_*` in `.env`.
+5. Run migrations and seed:
+   ```bash
+   php artisan migrate --seed
+   ```
+   When prompted for development data, choose **yes** for local/dev or **no** for production-like.
 
 #### Development
 
-9. You will be asked if you want to seed development data, for testing or development enter `yes`.
-10. Install composer dependencies with `composer install`
-11. Run `npm run dev`
-
-> NOTE: [Laravel Sail](https://laravel.com/docs/10.x/sail#introduction) was used for development, so if you want you can use that.
+6. Install PHP dependencies:
+   ```bash
+   composer install
+   ```
+7. Start the Vite dev server:
+   ```bash
+   npm run dev
+   ```
+   In another terminal, serve the app (e.g. `php artisan serve` or [Laravel Sail](https://laravel.com/docs/11.x/sail)).
 
 #### Production
 
-9. You will be asked if you want to seed development data, for production enter `no`.
-10. Run `composer install --no-dev` to install project dependencies.
-11. Run `php artisan optimize` to optimize Laravel for production.
-12. Run `php artisan storage:link` to create symbolic link for storage in public directory.
-13. Setup [task scheduler](https://laravel.com/docs/10.x/scheduling#running-the-scheduler) by adding this to cron (to edit cron run `crontab -e`).
-    `* * * * * cd /path-to-your-project && php artisan schedule:run >> /dev/null 2>&1`
-14. Emails, notifications and events are queueable. If you want to enable queues then you will have to set `QUEUE_CONNECTION=database` in `.env`. And then run [queue worker](https://laravel.com/docs/10.x/queues#running-the-queue-worker) with [supervisor](https://laravel.com/docs/10.x/queues#supervisor-configuration) using this command `php artisan queue:work --queue=default,email`.
-15. Setup email by updating variables in `.env` that have `MAIL_` prefix.
-16. Finally build frontend with `npm run build`.
+6. Install production PHP dependencies:
+   ```bash
+   composer install --no-dev
+   ```
+7. Optimize and link storage:
+   ```bash
+   php artisan optimize
+   php artisan storage:link
+   ```
+8. Configure the [task scheduler](https://laravel.com/docs/11.x/scheduling#running-the-scheduler) (e.g. add to crontab):
+   ```bash
+   * * * * * cd /path-to-your-project && php artisan schedule:run >> /dev/null 2>&1
+   ```
+9. Optional: set `QUEUE_CONNECTION=database` in `.env` and run a [queue worker](https://laravel.com/docs/11.x/queues#running-the-queue-worker) (e.g. with [Supervisor](https://laravel.com/docs/11.x/queues#supervisor-configuration)):
+   ```bash
+   php artisan queue:work --queue=default,email
+   ```
+10. Configure mail (`MAIL_*` in `.env`).
+11. Build frontend assets:
+    ```bash
+    npm run build
+    ```
 
-### Admin user
+---
 
-New admin user will be created after running migrations with seed.
+## Admin User
 
-email: `admin@mail.com`
+After running migrations with seed, a default admin user is created:
 
-password: `password`
+- **Email:** `admin@mail.com`
+- **Password:** `password`
 
-### Web sockets
+Change these in production.
 
-You may use [Pusher](https://pusher.com) for web sockets, since number of free messages should be enough for the use case. Or you can use [open source alternatives](https://laravel.com/docs/10.x/broadcasting#open-source-alternatives).
+---
 
-To use Pusher, sign up, then create a project and copy paste app keys to `.env` (variables with `PUSHER_` prefix).
+## Web Sockets
 
-### Social login (Google)
+Real-time features use Laravel Broadcasting. You can use [Pusher](https://pusher.com) (free tier is often sufficient) or [open-source alternatives](https://laravel.com/docs/11.x/broadcasting#open-source-alternatives) (e.g. Soketi, Laravel Reverb).
 
-1. Setup "OAuth consent screen" on Google Console ([link](https://console.cloud.google.com/apis/credentials/consent)).
-2. Create "OAuth Client ID", select Web application when asked for type ([link](https://console.cloud.google.com/apis/credentials)).
-3. Use generated "Client ID" and "Client secret" in the `.env` (`GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`).
+**Pusher:** sign up, create an app, and set in `.env`:
+
+- `PUSHER_APP_ID`
+- `PUSHER_APP_KEY`
+- `PUSHER_APP_SECRET`
+- `PUSHER_APP_CLUSTER`
+
+Set `BROADCAST_DRIVER=pusher` when using Pusher.
+
+---
+
+## Social Login (Google)
+
+1. In [Google Cloud Console](https://console.cloud.google.com/apis/credentials), configure the **OAuth consent screen**.
+2. Create an **OAuth 2.0 Client ID** (Web application) and copy Client ID and Client secret.
+3. In `.env` set:
+   - `GOOGLE_CLIENT_ID`
+   - `GOOGLE_CLIENT_SECRET`
+   - `GOOGLE_REDIRECT_URI` (e.g. `https://your-domain.com/callback/google`)
+
+---
 
 ## Roadmap
 
-- [x] Kanban view.
-- [x] Report that will calculate expense and profit per user.
-- [ ] Add project notes section.
-- [ ] Multiple users should be able to log time on a task
-- [ ] Add history of changes to the task.
-- [ ] Change specific permission per user.
-- [ ] Make it responsive.
-- [ ] Add emojis to rich text editor.
-- [ ] Write tests.
-- [ ] Optimize frontend and backend.
-- [ ] Consider moving to TypeScript.
+- [x] Kanban view
+- [x] Report: expense and profit per user
+- [ ] Project notes section
+- [ ] Multiple users logging time on the same task
+- [ ] Task change history
+- [ ] Per-user permission overrides
+- [ ] Responsive layout improvements
+- [ ] Emojis in rich text editor
+- [ ] Automated tests (backend & frontend)
+- [ ] Frontend and backend performance tuning
+- [ ] Consider migrating frontend to TypeScript
+
+---
+
+## License
+
+This project is open source; see the repository for license details.
